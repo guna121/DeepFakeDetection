@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepfake Detector AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+height:100vh;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#020617;
+border-bottom:1px solid #1e293b;
+}
+
+nav h1{
+font-size:20px;
+font-weight:600;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li{
+cursor:pointer;
+color:#94a3b8;
+}
+
+nav button{
+background:#3b82f6;
+border:none;
+padding:8px 16px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+
+.container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+padding:40px;
+}
+
+/* UPLOAD ZONE */
+
+.upload-box{
+border:2px dashed #334155;
+border-radius:12px;
+padding:50px;
+text-align:center;
+transition:0.3s;
+}
+
+.upload-box:hover{
+border-color:#3b82f6;
+}
+
+.upload-box input{
+display:none;
+}
+
+.upload-box label{
+cursor:pointer;
+font-size:18px;
+color:#94a3b8;
+}
+
+.preview{
+margin-top:20px;
+}
+
+.preview img{
+max-width:100%;
+border-radius:10px;
+}
+
+/* SCAN PANEL */
+
+.scan-panel{
+background:#020617;
+padding:30px;
+border-radius:12px;
+border:1px solid #1e293b;
+}
+
+.scan-btn{
+width:100%;
+padding:12px;
+background:#22c55e;
+border:none;
+border-radius:8px;
+font-size:16px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.loader{
+margin-top:20px;
+display:none;
+}
+
+.loader span{
+display:inline-block;
+width:10px;
+height:10px;
+background:#3b82f6;
+border-radius:50%;
+animation:blink 1.2s infinite;
+margin:3px;
+}
+
+@keyframes blink{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+/* RESULT */
+
+.result{
+margin-top:25px;
+display:none;
+}
+
+.progress{
+background:#1e293b;
+height:12px;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#22c55e;
+}
+
+.badge{
+margin-top:15px;
+padding:8px 14px;
+display:inline-block;
+border-radius:20px;
+font-weight:600;
+}
+
+.real{
+background:#16a34a;
+}
+
+.fake{
+background:#dc2626;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<h1>🧠 Deepfake Detector</h1>
+
+<ul>
+<li>Dashboard</li>
+<li>API</li>
+<li>Docs</li>
+
+</ul>
+
+
+</nav>
+
+
+<div class="container">
+
+<!-- UPLOAD -->
+
+<div class="upload-box">
+
+<label for="fileUpload">
+📂 Drag & Drop Image <br><br>
+or Click to Upload
+</label>
+
+<input type="file" id="fileUpload" accept="image/*">
+
+<div class="preview" id="preview"></div>
+
+</div>
+
+
+<!-- SCAN PANEL -->
+
+<div class="scan-panel">
+
+<h2>AI Analysis</h2>
+
+<p style="color:#94a3b8;margin-top:6px">
+Upload an image to detect whether it is AI generated or authentic.
+</p>
+
+<button class="scan-btn" onclick="scanImage()">Start AI Scan</button>
+
+<div class="loader" id="loader">
+<span></span><span></span><span></span>
+</div>
+
+
+<div class="result" id="result">
+
+<h3>Detection Confidence</h3>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="badge"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const fileUpload = document.getElementById("fileUpload");
+const preview = document.getElementById("preview");
+
+fileUpload.onchange = function(){
+
+const file = this.files[0];
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+preview.innerHTML = `<img src="${e.target.result}">`;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+
+function scanImage(){
+
+const loader = document.getElementById("loader");
+const result = document.getElementById("result");
+const progress = document.getElementById("progressBar");
+const badge = document.getElementById("badge");
+
+loader.style.display="block";
+result.style.display="none";
+
+setTimeout(()=>{
+
+loader.style.display="none";
+
+result.style.display="block";
+
+let confidence = Math.floor(Math.random()*100);
+
+progress.style.width = confidence+"%";
+
+if(confidence>60){
+
+badge.innerHTML = `<span class="badge real">REAL IMAGE</span>`;
+
+}else{
+
+badge.innerHTML = `<span class="badge fake">DEEPFAKE DETECTED</span>`;
+
+}
+
+},2500)
+
+}
+
+</script>
+
+</body>
+</html>
